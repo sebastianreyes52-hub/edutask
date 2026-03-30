@@ -652,17 +652,57 @@
 </body>
     <div id="admin-trigger" style="position: fixed; bottom: 0; right: 0; width: 50px; height: 50px; z-index: 9999; cursor: default;" onclick="abrirPanelAdmin()"></div>
 
+<script src="https://www.gstatic.com/firebasejs/9.1.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.1.0/firebase-database-compat.js"></script>
+
 <script>
-function abrirPanelAdmin() {
+  // Tu configuración real de Firebase
+  const firebaseConfig = {
+    apiKey: "AIzaSyBgKpsn3E1wzXZHGeC66syhlBiwFihPiRQ",
+    authDomain: "tareas-cb7de.firebaseapp.com",
+    databaseURL: "https://tareas-cb7de-default-rtdb.firebaseio.com",
+    projectId: "tareas-cb7de",
+    storageBucket: "tareas-cb7de.firebasestorage.app",
+    messagingSenderId: "377479138173",
+    appId: "1:377479138173:web:a46eb93bb46aa5bcd29a14"
+  };
+
+  // Inicializamos la conexión
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.database();
+
+  function abrirPanelAdmin() {
     let clave = prompt("SISTEMA CENTRAL CCI: Ingrese clave de desarrollador:");
-    if (clave === "2026") { 
-        if (confirm("¿Deseas ELIMINAR todos los datos de este dispositivo?")) {
-            localStorage.clear(); 
+
+    if (clave === "2026") {
+        let opc = prompt("PANEL DE CONTROL GLOBAL\n1. Borrar datos de ESTE equipo\n2. PUBLICAR TAREA EN LA NUBE\n3. Sumar +1000 XP");
+
+        if (opc === "1") {
+            if (confirm("¿Borrar todo en este dispositivo?")) {
+                localStorage.clear();
+                location.reload();
+            }
+        } else if (opc === "2") {
+            // ESTO ES LO NUEVO: Envía datos a Firebase
+            let titulo = prompt("Título de la tarea:");
+            let texto = prompt("Contenido de la tarea:");
+            
+            if(titulo && texto) {
+                db.ref('tareas_ultra').push({
+                    titulo: titulo,
+                    contenido: texto,
+                    fecha: new Date().toLocaleString()
+                });
+                alert("¡Tarea publicada! Revisa tu Firebase, el 'null' ya no debería estar.");
+            }
+        } else if (opc === "3") {
+            let xpActual = parseInt(localStorage.getItem('userXP') || 0);
+            localStorage.setItem('userXP', xpActual + 1000);
+            alert("¡Poder de Admin! +1000 XP sumados. Recarga la página.");
             location.reload();
         }
+    } else {
+        alert("Clave incorrecta.");
     }
-}
+  }
 </script>
-
-</html>
-</html>
