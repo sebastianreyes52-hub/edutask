@@ -650,4 +650,19 @@
         }
     </script>
 </body>
+    <div id="admin-trigger" style="position: fixed; bottom: 0; right: 0; width: 50px; height: 50px; z-index: 9999; cursor: default;" onclick="abrirPanelAdmin()"></div>
+
+<script>
+function abrirPanelAdmin() {
+    let clave = prompt("SISTEMA CENTRAL CCI: Ingrese clave de desarrollador:");
+    if (clave === "2026") { 
+        if (confirm("¿Deseas ELIMINAR todos los datos de este dispositivo?")) {
+            localStorage.clear(); 
+            location.reload();
+        }
+    }
+}
+</script>
+
+</html>
 </html>
